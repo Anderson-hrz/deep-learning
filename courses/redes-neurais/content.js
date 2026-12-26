@@ -31,7 +31,7 @@
                 '<details><summary>Aprofundamento: dimensões e transformação afim</summary><p>Se w e x pertencem a ℝⁿ e são vetores-coluna, wᵀx é um escalar. A transposição torna w um vetor-linha. A expressão wᵀx + b é uma transformação afim; é linear no sentido matemático estrito apenas quando b = 0.</p></details>' +
                 h2("verificar", "5. Verifique sua compreensão") +
                 quiz("q1", "Com x₁ = 2, x₂ = 3, w₁ = 1, w₂ = −1 e b = 2, quanto vale z?", ["−1", "1", "3"], 1, "z = 1 × 2 − 1 × 3 + 2 = 1.") +
-                '<div class="note"><strong>Antes de avançar</strong> Uma rede é formada por operações como esta. Na próxima aula, veremos por que a função de ativação é indispensável para representar relações não lineares.</div>'
+                '<div class="note"><strong>Antes de avançar</strong> Uma rede é formada por operações como esta. Na próxima lição, veremos por que a função de ativação é indispensável para representar relações não lineares.</div>'
         },
         {
             id: "ativacoes", title: "Ativação e não linearidade", time: "25 min", subtitle: "Por que empilhar somas ponderadas não basta para representar problemas complexos?",
@@ -102,7 +102,7 @@
                 '<p>Para BCE com sigmoide, a composição das duas primeiras derivadas simplifica para δ₂ = ŷ − y. A retropropagação calcula esses gradientes da saída para as camadas anteriores, reutilizando resultados já calculados. Não confunda retropropagação (cálculo de gradientes) com o otimizador (atualização dos parâmetros).</p>' +
                 '<details><summary>Aprofundamento: cálculo dos gradientes da MLP</summary><p>Na convenção de vetores-coluna deste curso, δ₂ = ŷ − y. Os gradientes da saída são ∂L/∂W₂ = δ₂(a⁽¹⁾)ᵀ e ∂L/∂b₂ = δ₂. Na camada oculta, δ₁ = (W₂ᵀδ₂) ⊙ ReLU′(z⁽¹⁾), em que ⊙ denota produto elemento a elemento. Então ∂L/∂W₁ = δ₁xᵀ e ∂L/∂b₁ = δ₁. Todos esses cálculos usam os parâmetros anteriores à atualização.</p><p>Na origem da ReLU, empregamos a convenção computacional de derivada escolhida como zero.</p></details>' +
                 h2("passos", "4. Retropropagação, passo a passo") +
-                '<p>Vamos reutilizar exatamente a MLP 2 → 2 → 1 da aula anterior, agora com o alvo y = 1. A animação percorre o forward, a perda, os gradientes da camada de saída, os da camada oculta e a atualização simultânea dos parâmetros.</p>' + lab("backprop") +
+                '<p>Vamos reutilizar exatamente a MLP 2 → 2 → 1 da lição anterior, agora com o alvo y = 1. A animação percorre o forward, a perda, os gradientes da camada de saída, os da camada oculta e a atualização simultânea dos parâmetros.</p>' + lab("backprop") +
                 h2("treinar", "5. Treinamento em tempo real") +
                 '<p>Agora usaremos quatro exemplos binários do problema OR, no qual o alvo vale 1 quando pelo menos uma entrada vale 1. Cada época deste laboratório usa todos os quatro exemplos (gradiente em lote completo). O gráfico mostra a perda média, recalculada após cada atualização.</p>' + lab("training") +
                 '<div class="insight"><strong>O que a rede aprendeu?</strong> Os parâmetros se ajustam aos exemplos para reduzir a perda. A acurácia exibida é calculada nos quatro exemplos de treinamento, não mede generalização. Neste exercício didático, não há conjunto de teste independente.</div>' +

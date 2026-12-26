@@ -134,5 +134,5 @@
     co.modules[3] = { title: "IV. Consolidação", ids: lessons.map(l => l.id), range: "17–20", state: "Completo", planned: [] };
     co.glossary.push(["Validação", "Conjunto separado para seleção de hiperparâmetros e checkpoints."], ["Teste", "Conjunto reservado para avaliação após a seleção."], ["Generalização", "Desempenho em exemplos não utilizados no ajuste."], ["Overfitting", "Ajuste excessivo a particularidades do treino."], ["Underfitting", "Ajuste insuficiente aos padrões da tarefa."], ["Checkpoint", "Cópia dos parâmetros de uma etapa do treinamento."], ["Regularização L2", "Penalização proporcional à soma dos quadrados dos pesos."], ["Hiperparâmetro", "Configuração do modelo ou do treinamento, não atualizada como peso pelo otimizador."], ["Semente", "Valor que inicia um gerador pseudoaleatório reproduzível."], ["Matriz de confusão", "Tabela de contagens entre classes reais e previstas."]);
     co.glossary = co.glossary.filter((v, i, a) => a.findIndex(x => x[0] === v[0]) === i);
-    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "20 aulas disponíveis";
+    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "20 lições disponíveis";
 })();

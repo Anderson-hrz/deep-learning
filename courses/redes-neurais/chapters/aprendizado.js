@@ -140,7 +140,7 @@
                 p("Veja o que acontece com a taxa média de <i>f</i>(<i>x</i>) = <i>x</i>² em <i>x</i> = 2 quando encolhemos o passo <i>h</i> cada vez mais: para <i>h</i> = 0,1 obtivemos <strong>4,1</strong>; para <i>h</i> = 0,01 obtemos <strong>4,01</strong>; para <i>h</i> = 0,001 obtemos <strong>4,001</strong>. Sem precisar dividir literalmente por zero, enxergamos que essa sequência se aproxima de <strong>4</strong>!") +
                 p("Na matemática, usamos o símbolo <strong>lim<sub><i>h</i> → 0</sub></strong> (“o limite quando <i>h</i> tende a zero”) para capturar exatamente esse valor-alvo quando o passo fica arbitrariamente pequeno. Esse número (quando existe e coincide pelos dois lados) é a <strong>derivada</strong> (<i>derivative</i>) de <i>f</i> no ponto <i>x</i>:") +
                 eq(sup(mi('f'), mo('′')) + par(mi('x')) + mo('=') + '<munder>' + mi('lim') + row(mi('h') + mo('→') + mn(0)) + '</munder>' + frac(fn('f', mi('x') + mo('+') + mi('h')) + mo('−') + fn('f', mi('x')), mi('h'))) +
-                p("Na literatura e nas próximas aulas você encontrará duas formas equivalentes de escrever a derivada:") +
+                p("Na literatura e nas próximas lições você encontrará duas formas equivalentes de escrever a derivada:") +
                 table(["Notação", "Como ler", "O que significa e quando é mais prática"], [
                     ["<i>f</i>′(<i>x</i>)", "efe linha de x", "Indica a função derivada avaliada em <i>x</i> (muito prática para funções de uma só variável, como σ′(<i>z</i>))."],
                     ["<i>df</i> / <i>dx</i>", "dê efe, dê x", "Notação de Leibniz: lembra a razão Δ<i>f</i> / Δ<i>x</i> e deixa explícito <strong>em relação a qual variável</strong> medimos a variação."],
@@ -189,7 +189,7 @@
                 quiz("l11q1", "Quanto vale a derivada de x² em x=−3?", ["6", "−6", "9"], 1, "A derivada é 2x, logo −6.") +
                 quiz("l11q2", "Qual é a derivada de (w−2)² em w=−1?", ["−6", "−3", "6"], 0, "2(w−2)=2(−3)=−6.") +
                 quiz("l11q3", "Por que a ReLU não é diferenciável em zero?", ["A função não tem valor em zero.", "As derivadas laterais são diferentes.", "A função é negativa em zero."], 1, "ReLU(0)=0, mas as inclinações laterais são 0 e 1.") +
-                note("Síntese", "A derivada mede sensibilidade local. Em uma rede há muitos parâmetros; a próxima aula organiza as sensibilidades de todos eles.")
+                note("Síntese", "A derivada mede sensibilidade local. Em uma rede há muitos parâmetros; a próxima lição organiza as sensibilidades de todos eles.")
         },
         {
             id: "gradiente", chapter: "12", status: "complete", title: "Derivadas parciais e gradiente", time: "40 min", subtitle: "Como medir a influência de cada parâmetro sobre a mesma função de perda.",
@@ -197,7 +197,7 @@
             body:
                 h("parciais", "1. Se eu mudar só um peso, o que acontece com a perda?") +
                 p("No capítulo 10, a rede-base atribuiu probabilidade 0,7311 à classe correta e a perda ℒ desse exemplo foi cerca de 0,3133. Para avaliar um conjunto de exemplos, calculamos a média das perdas, <i>J</i>. A rede tem nove pesos e vieses ao todo. Como descobrir qual deles aumentar ou diminuir? O capítulo 11 nos dá um ponto de partida: medir a inclinação enquanto variamos uma quantidade de cada vez.") +
-                p("Para enxergar duas dessas inclinações, vamos trabalhar com um objetivo quadrático construído para esta aula. Cada par de pesos (w₁, w₂) marca uma posição no plano. O valor de <i>J</i> é a altura da superfície nessa posição.") +
+                p("Para enxergar duas dessas inclinações, vamos trabalhar com um objetivo quadrático construído para esta lição. Cada par de pesos (w₁, w₂) marca uma posição no plano. O valor de <i>J</i> é a altura da superfície nessa posição.") +
                 eq(fn('J', sub('w', mn(1)) + mo(',') + sub('w', mn(2))) + mo('=') + sq(par(sub('w', mn(1)) + mo('−') + mn(2))) + mo('+') + sq(par(sub('w', mn(2)) + mo('+') + mn(1)))) +
                 p("Comece com w₁ = 0 e w₂ = 1. A altura vale (0 − 2)² + (1 + 1)² = 8. Antes de fazer a conta, tente prever: aumentar w₁ em 0,1 aproxima ou afasta o primeiro quadrado de zero? E se, partindo do mesmo ponto, aumentarmos apenas w₂?") +
                 table(["Experimento a partir de J = 8", "Novo valor de J", "Variação de J por unidade de peso"], [
@@ -389,5 +389,5 @@
     co.modules[2] = { title: "III. Como a rede aprende", ids: lessons.map(l => l.id), range: "10–16", state: "Completo", planned: [] };
     co.glossary.push(["BCE", "Entropia cruzada binária. Perda para comparar a probabilidade prevista com um alvo binário."], ["MSE", "Média dos erros quadráticos."], ["Derivada parcial", "Sensibilidade à alteração de uma variável enquanto as demais permanecem fixas."], ["Regra da cadeia", "Composição das derivadas locais ao longo de funções."], ["Lote", "Subconjunto de exemplos utilizado em uma atualização."], ["Iteração", "Uma atualização dos parâmetros."], ["Época", "Uma passagem completa pelo conjunto de treinamento."], ["Retropropagação", "Cálculo reverso de gradientes usando a regra da cadeia."], ["Otimizador", "Algoritmo que decide como atualizar os parâmetros a partir dos gradientes."]);
     co.glossary = co.glossary.filter((v, i, a) => a.findIndex(x => x[0] === v[0]) === i);
-    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "16 aulas disponíveis";
+    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "16 lições disponíveis";
 })();

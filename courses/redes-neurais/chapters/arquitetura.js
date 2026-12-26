@@ -428,7 +428,7 @@
                 quiz("a6q1", "Qual problema não pode ser separado por uma única fronteira afim?", ["AND.", "OR.", "XOR."], 2, "Os casos positivos do XOR ocupam posições opostas e as desigualdades entram em contradição.") +
                 quiz("a6q2", "Com a solução construída, quais são h₁,h₂ e s para (1,1)?", ["2, 1, −0,5.", "2, 0, 1,5.", "1, 1, 0,5."], 0, "h₁=2, h₂=1 e s=2−2×1−0,5=−0,5.") +
                 quiz("a6q3", "Duas transformações afins consecutivas sem não linearidade são equivalentes a quê?", ["Uma terceira camada necessariamente não linear.", "Uma única transformação afim.", "Uma sigmoide."], 1, "A substituição agrupa os produtos de matrizes e os vieses em uma única combinação afim.") +
-                note("Síntese", " Não basta empilhar camadas de combinações afins para representar novas fronteiras. Na próxima aula, construiremos camadas com vários neurônios e analisaremos suas dimensões.")
+                note("Síntese", " Não basta empilhar camadas de combinações afins para representar novas fronteiras. Na próxima lição, construiremos camadas com vários neurônios e analisaremos suas dimensões.")
         },
         {
             id: "camadas", chapter: "07", status: "complete", title: "Camadas e redes multicamadas", time: "30 min", subtitle: "Construa uma MLP e compreenda como as dimensões, conexões e vieses determinam seu número de parâmetros.",
@@ -637,5 +637,5 @@
     co.modules[1] = { title: "II. Construindo a rede", ids: lessons.map(l => l.id), range: "04–09", state: "Completo", planned: [] };
     co.glossary.push(["Pré-ativação", "Combinação afim calculada antes da função de ativação."], ["ReLU", "Função max(0,z), aplicada elemento a elemento."], ["Sigmoide", "Função logística que associa um escore real a uma saída entre 0 e 1."], ["Softmax", "Transformação de um vetor de logits para C escores positivos normalizados."], ["Logit", "Escore real antes da transformação probabilística."], ["Fronteira de decisão", "Conjunto de entradas que delimita regiões de classificação."], ["Camada densa", "Camada na qual cada neurônio recebe todos os valores da camada anterior."], ["Propagação direta", "Avaliação do modelo com parâmetros fixos da entrada até a saída."]);
     co.glossary = co.glossary.filter((t, i, a) => a.findIndex(v => v[0] === t[0]) === i);
-    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "10 aulas disponíveis";
+    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "10 lições disponíveis";
 })();

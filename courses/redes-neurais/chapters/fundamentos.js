@@ -23,7 +23,7 @@
                 table(["Exemplo", "Tamanho x₁", "Intensidade x₂", "Classe y"], [["A", "1", "1", "0"], ["B", "2", "1", "0"], ["C", "1", "4", "1"], ["D", "4", "1", "1"], ["E", "3", "3", "1"], ["F", "3", "1", "0"]]) +
                 '<p>Este conjunto é sintético, preparado para estudo. A classe 1 significa “pertence à classe de interesse”; 0 significa “não pertence”. A classe que realmente queremos predizer é chamada de <strong>alvo</strong> (<i>target</i>).</p>' +
                 h2("representar", "2. Representando um exemplo matematicamente") +
-                '<p>Na tabela anterior, cada objeto foi descrito por dois números separados: tamanho (<i>x</i>₁) e intensidade de cor (<i>x</i>₂), além do alvo (<i>y</i>). Em vez de lidar com variáveis soltas, queremos agrupar todas as características de entrada de um mesmo objeto sob um único símbolo para entregá-las juntas ao modelo. Fazemos isso empilhando os atributos em ordem fixa dentro de colchetes , estrutura chamada <strong>vetor</strong> (que estudaremos em detalhe na próxima aula):</p>' +
+                '<p>Na tabela anterior, cada objeto foi descrito por dois números separados: tamanho (<i>x</i>₁) e intensidade de cor (<i>x</i>₂), além do alvo (<i>y</i>). Em vez de lidar com variáveis soltas, queremos agrupar todas as características de entrada de um mesmo objeto sob um único símbolo para entregá-las juntas ao modelo. Fazemos isso empilhando os atributos em ordem fixa dentro de colchetes , estrutura chamada <strong>vetor</strong> (que estudaremos em detalhe na próxima lição):</p>' +
                 eq(mi('𝐱') + mo('=') + '<mo>[</mo><mtable><mtr><mtd>' + sub('x', 1) + '</mtd></mtr><mtr><mtd>' + sub('x', 2) + '</mtd></mtr></mtable><mo>]</mo>') +
                 '<p>A letra <strong>x</strong> em negrito representa o conjunto ordenado de atributos de um objeto: a primeira posição guarda o tamanho (<i>x</i>₁) e a segunda guarda a intensidade de cor (<i>x</i>₂). Por exemplo, para o objeto C da tabela (tamanho 1 e intensidade 4), o vetor de entrada tem componentes <i>x</i>₁ = 1 e <i>x</i>₂ = 4. Repare que o alvo <i>y</i> = 1 fica fora do vetor <strong>x</strong>: <strong>x</strong> é o que fornecemos ao modelo para perguntar a classe, enquanto <i>y</i> é a resposta que desejamos prever.</p>' +
                 '<p>Um par (<strong>x</strong>, <i>y</i>) descreve apenas uma linha da tabela. Para representar a tabela inteira , isto é, toda a coleção numerada de exemplos disponíveis , definimos o <strong>conjunto de dados</strong> (<i>dataset</i>) pela equação:</p>' +
@@ -77,7 +77,7 @@
             goals: ["Identificar escalares, vetores, matrizes e tensores.", "Calcular soma, produto elemento a elemento e produto escalar.", "Multiplicar uma matriz por um vetor e verificar as dimensões."],
             body:
                 h2("motivacao", "1. Como armazenar números relacionados?") +
-                '<p>Na aula anterior, cada objeto tinha dois atributos. Podemos guardar cada valor separadamente, mas é mais conveniente organizá-los em estruturas que tornem as operações claras. A álgebra linear permite escrever muitas multiplicações e somas com uma única expressão.</p>' +
+                '<p>Na lição anterior, cada objeto tinha dois atributos. Podemos guardar cada valor separadamente, mas é mais conveniente organizá-los em estruturas que tornem as operações claras. A álgebra linear permite escrever muitas multiplicações e somas com uma única expressão.</p>' +
                 '<p>De acordo com a quantidade de direções (ou <strong>eixos</strong>) usadas para organizar os números, damos um nome específico a cada estrutura matemática. Antes de realizar operações, conheça os quatro objetos representados nos quadros abaixo:</p>' +
                 '<ul>' +
                 '<li><strong>Escalar</strong> (<i>scalar</i>): um único número isolado , como o limiar τ, o alvo <i>y</i> ou a pontuação final calculada para um exemplo;</li>' +
@@ -122,7 +122,7 @@
                 quiz("f2a", "Qual é a soma de (1,2)ᵀ e (3,4)ᵀ?", ["(3,8)ᵀ", "(4,6)ᵀ", "10"], 1, "Somamos as componentes correspondentes: 1+3=4 e 2+4=6.") +
                 quiz("f2b", "Qual é o produto escalar de (2,−1) e (3,4)?", ["(6,−4)", "2", "10"], 1, "Multiplicamos as componentes e somamos: 2×3 + (−1)×4 = 2.") +
                 quiz("f2c", "Uma matriz 3 × 2 é multiplicada por uma coluna 2 × 1. Qual a dimensão da saída?", ["2 × 3", "3 × 1", "2 × 1"], 1, "As duas dimensões internas são iguais (2); permanecem as externas, 3 e 1.") +
-                '<div class="note"><strong>Síntese</strong> Uma camada de neurônios pode calcular vários produtos escalares simultaneamente usando uma matriz. Na próxima aula, veremos como essas operações podem ser organizadas em funções.</div>'
+                '<div class="note"><strong>Síntese</strong> Uma camada de neurônios pode calcular vários produtos escalares simultaneamente usando uma matriz. Na próxima lição, veremos como essas operações podem ser organizadas em funções.</div>'
         },
         {
             id: "funcoes", chapter: "03", status: "complete", title: "Funções, gráficos e composição", time: "30 min", subtitle: "Descubra como uma função transforma uma entrada e por que a composição é a base de uma rede neural.",
@@ -221,12 +221,12 @@
     co.lessons.forEach(l => { if (pilotMeta[l.id]) { [l.chapter, l.status] = pilotMeta[l.id] } });
     co.modules = [
         { title: "I. Fundamentos", ids: ["aprender-dados", "algebra-linear", "funcoes"], range: "01–03", state: "Completo", planned: [] },
-        { title: "II. Construindo a rede", ids: ["neuronio", "ativacoes", "propagacao"], range: "04–09", state: "Aulas-piloto", planned: ["04. O neurônio artificial", "05. Funções de ativação", "06. Limitações dos modelos lineares", "07. Camadas e redes multicamadas", "08. Propagação direta", "09. Saídas e interpretação"] },
-        { title: "III. Como a rede aprende", ids: ["aprendizado"], range: "10–16", state: "Aula-piloto", planned: ["10. Funções de perda", "11. Derivadas", "12. Derivadas parciais e gradiente", "13. Regra da cadeia", "14. Descida do gradiente", "15. Retropropagação", "16. Ciclo de treinamento"] },
+        { title: "II. Construindo a rede", ids: ["neuronio", "ativacoes", "propagacao"], range: "04–09", state: "Lições-piloto", planned: ["04. O neurônio artificial", "05. Funções de ativação", "06. Limitações dos modelos lineares", "07. Camadas e redes multicamadas", "08. Propagação direta", "09. Saídas e interpretação"] },
+        { title: "III. Como a rede aprende", ids: ["aprendizado"], range: "10–16", state: "Lição-piloto", planned: ["10. Funções de perda", "11. Derivadas", "12. Derivadas parciais e gradiente", "13. Regra da cadeia", "14. Descida do gradiente", "15. Retropropagação", "16. Ciclo de treinamento"] },
         { title: "IV. Consolidação", ids: [], range: "17–20", state: "Planejado", planned: ["17. Treinamento, validação e teste", "18. Generalização e overfitting", "19. Inicialização, hiperparâmetros e capacidade", "20. Projeto final"] }
     ];
     co.glossary.unshift(["Modelo", "Função que associa uma entrada a uma predição."], ["Alvo", "Valor que desejamos predizer."], ["Inferência", "Cálculo da predição com parâmetros fixos."], ["Treinamento", "Ajuste de parâmetros usando dados."], ["Escalar", "Um único número."], ["Vetor", "Sequência ordenada de componentes, como uma coluna."], ["Matriz", "Arranjo de números com linhas e colunas."], ["Tensor", "Arranjo computacional com eixos; escalares, vetores e matrizes têm 0, 1 e 2 eixos."], ["Produto escalar", "Soma dos produtos de componentes correspondentes."], ["Função afim", "Transformação da forma wx+b, ou sua generalização matricial."], ["Composição", "Aplicação de uma função ao resultado de outra."]);
     co.references[0].detail = "No Starch Press. Capítulos 4–11; operações matriciais (cap. 5), cálculo (cap. 7), redes (caps. 9–11).";
     co.description = "Da representação dos dados ao treinamento: uma jornada visual e matemática para compreender redes neurais densas (MLPs), sem exigir programação ou cálculo prévios.";
-    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "7 aulas disponíveis";
+    window.COURSE_CATALOG.find(c => c.id === "redes-neurais").duration = "7 lições disponíveis";
 })();
