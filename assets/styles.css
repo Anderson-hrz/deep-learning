@@ -31,3 +31,63 @@
 .header-inner .topnav>a{display:inline-flex;align-items:center;gap:6px}
 .header-inner.course-header .topnav{width:100%;margin-left:0}
 .header-inner.course-header .topnav>a{margin-right:auto}
+
+/* Reorganização para telas pequenas com leitura e controles em tamanho natural. */
+.personal-content,.reader,.personal-courses,.course-shell>*,.personal-shell>*{min-width:0}
+@media(max-width:900px){
+ .personal-shell{display:block;min-height:calc(100svh - 58px)}
+ .personal-sidebar{padding:20px 24px;border-right:0;border-bottom:1px solid var(--line);gap:20px}
+ .personal-sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .personal-sidebar nav a{text-align:center;min-height:44px;padding:10px 4px}
+ .personal-sidebar-contact{display:none}
+ .personal-content{padding:32px 24px}
+ .personal-intro{padding:24px 0}
+ .personal-content h1{font-size:clamp(36px,7vw,52px);line-height:1.15;overflow-wrap:break-word}
+ .course-shell{display:block}
+ .sidebar{position:static;display:none;min-height:0;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+ .course-shell.menu-open .sidebar{display:block}
+ .mobile-menu{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:10px 20px;border:0;border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
+ .toc{display:none}
+}
+@media(max-width:600px){
+ .header-inner{padding:0 16px;min-height:60px}
+ .topnav{gap:10px}
+ .topnav>a,.icon-button,.quick-search{min-height:44px}
+ .icon-button{min-width:44px}
+ .quick-search span{display:inline}
+ .personal-sidebar{padding:18px 16px;gap:16px}
+ .personal-name{font-size:20px}
+ .personal-content{padding:28px 18px 40px}
+ .personal-kicker{font-size:12px;line-height:1.7;letter-spacing:.04em}
+ .personal-role{font-size:21px}
+ .profile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0}
+ .profile-link{min-height:48px;padding:10px;font-size:14px}
+ .personal-copy>p:not(.personal-kicker){font-size:17px;line-height:1.8}
+ .personal-courses .cards,.cards{grid-template-columns:minmax(0,1fr)}
+ .card-body{padding:20px}
+ .reader{padding:24px 16px 40px;width:100%}
+ .reader h1{font-size:32px;line-height:1.2}
+ .reader .lead{font-size:17px}
+ .control-grid,.experiment-config .control-grid{grid-template-columns:minmax(0,1fr)}
+ .control label,.control select,.toolrow select{font-size:16px}
+ .control input[type=range]{min-height:36px}
+ .control select,.toolrow select,.toolrow button,.primary,.secondary{min-height:44px}
+ .toolrow{gap:8px}
+ .toolrow button{flex:1 1 120px;font-size:14px}
+ .toolrow select{flex:1 1 120px}
+ .lab{padding:12px;margin:20px 0}
+ .lab-header{align-items:flex-start}
+ .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .table-wrap,.math-block,.algebra-board{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ .table-wrap table{min-width:480px}
+ .diagram-card{padding:12px 8px;overflow-x:auto}
+ .diagram-card svg{min-width:560px}
+ .forward-network-map{min-width:560px}
+ .lesson-end{display:grid;grid-template-columns:minmax(0,1fr)}
+ .lesson-end>.toolrow{display:flex}
+ .quiz{padding:14px}
+ .quiz label{padding:12px;min-height:44px}
+ .quiz button{width:100%;min-height:44px}
+ dialog{padding:16px;max-height:85svh}
+ #search-input{font-size:16px}
+}

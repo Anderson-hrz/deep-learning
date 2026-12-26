@@ -26,7 +26,22 @@
   function redrawOnResize(c, draw) { let ro = new ResizeObserver(draw); ro.observe(c); window.addEventListener("themechange", draw); cleanups.push(() => { ro.disconnect(); window.removeEventListener("themechange", draw) }) }
   function art(c, kind = "network") {
     const draw = () => canvasDraw(c, (ctx, w, h) => {
-      const n = [[.12, [.23, .50, .77]], [.37, [.15, .38, .62, .85]], [.62, [.23, .50, .77]], [.87, [.36, .64]]]; const r = Math.max(6, Math.min(14, w / 34)); const muted = css("--accent"), blue = css("--blue"), soft = css("--paper"); for (let k = 0; k < n.length - 1; k++) { for (const y of n[k][1]) for (const z of n[k + 1][1]) { ctx.globalAlpha = .21; line(ctx, w * n[k][0], h * y, w * n[k + 1][0], h * z, muted, 1.2); ctx.globalAlpha = 1 } }
+      const muted = css("--accent"), blue = css("--blue"), orange = css("--orange"), soft = css("--paper"), lineCol = css("--line");
+      if (kind === "regression") {
+        const padX = w * .12, padY = h * .16, gw = w - padX * 2, gh = h - padY * 2;
+        const X = u => padX + u * gw, Y = v => padY + (1 - v) * gh;
+        line(ctx, padX, Y(0), padX + gw, Y(0), lineCol, 1.4);
+        line(ctx, padX, padY, padX, Y(0), lineCol, 1.4);
+        const pts = [[.14, .24], [.30, .34], [.48, .56], [.66, .60], [.84, .84]];
+        const fit = u => .12 + .82 * u;
+        line(ctx, X(.04), Y(fit(.04)), X(.96), Y(fit(.96)), muted, 2.5);
+        pts.forEach(([u, v]) => {
+          line(ctx, X(u), Y(v), X(u), Y(fit(u)), orange, 2, [4, 3]);
+          circle(ctx, X(u), Y(v), Math.max(4.5, Math.min(7, w / 55)), blue, soft, 2);
+        });
+        return;
+      }
+      const n = [[.12, [.23, .50, .77]], [.37, [.15, .38, .62, .85]], [.62, [.23, .50, .77]], [.87, [.36, .64]]]; const r = Math.max(6, Math.min(14, w / 34)); for (let k = 0; k < n.length - 1; k++) { for (const y of n[k][1]) for (const z of n[k + 1][1]) { ctx.globalAlpha = .21; line(ctx, w * n[k][0], h * y, w * n[k + 1][0], h * z, muted, 1.2); ctx.globalAlpha = 1 } }
       const route = [.5, .62, .5, .36]; for (let k = 0; k < 3; k++)line(ctx, w * n[k][0], h * route[k], w * n[k + 1][0], h * route[k + 1], blue, 2.5);
       n.forEach(([x, ys], k) => ys.forEach(y => { const on = y === route[k]; circle(ctx, x * w, y * h, r, on ? muted : soft, on ? muted : muted, on ? 2 : 1.5); if (on) circle(ctx, x * w, y * h, r * .25, soft, null) }));
     }); draw(); redrawOnResize(c, draw)
