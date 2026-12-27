@@ -41,6 +41,40 @@
         });
         return;
       }
+      if (kind === "linear-algebra") {
+        const cx = w * .28, cy = h * .76, sc = Math.min(w * .24, h * .44);
+        const P = (x, y) => [cx + x * sc, cy - y * sc];
+        const e1 = [1.35, .28], e2 = [.48, 1.15], sum = [e1[0] + e2[0], e1[1] + e2[1]];
+        for (let i = -1; i <= 3; i++) {
+          const [x1, y1] = P(i, -.6), [x2, y2] = P(i, 1.8);
+          line(ctx, x1, y1, x2, y2, lineCol, 1);
+        }
+        for (let j = 0; j <= 2; j++) {
+          const [x1, y1] = P(-.8, j), [x2, y2] = P(2.6, j);
+          line(ctx, x1, y1, x2, y2, lineCol, 1);
+        }
+        const [ox, oy] = P(0, 0), [u1x, u1y] = P(1, 0), [u12x, u12y] = P(1, 1), [u2x, u2y] = P(0, 1);
+        ctx.beginPath(); ctx.setLineDash([4, 3]); ctx.strokeStyle = css("--muted"); ctx.lineWidth = 1.2;
+        ctx.moveTo(ox, oy); ctx.lineTo(u1x, u1y); ctx.lineTo(u12x, u12y); ctx.lineTo(u2x, u2y); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+        const [a1x, a1y] = P(e1[0], e1[1]), [a2x, a2y] = P(e2[0], e2[1]), [sx, sy] = P(sum[0], sum[1]);
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(a1x, a1y); ctx.lineTo(sx, sy); ctx.lineTo(a2x, a2y); ctx.closePath();
+        ctx.globalAlpha = .16; ctx.fillStyle = muted; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = muted; ctx.lineWidth = 2; ctx.stroke();
+        const drawVec = (x2, y2, col, label, dx, dy) => {
+          line(ctx, ox, oy, x2, y2, col, 2.5);
+          const ang = Math.atan2(y2 - oy, x2 - ox), ah = 8;
+          ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+          ctx.moveTo(x2 - ah * Math.cos(ang - .45), y2 - ah * Math.sin(ang - .45));
+          ctx.lineTo(x2, y2);
+          ctx.lineTo(x2 - ah * Math.cos(ang + .45), y2 - ah * Math.sin(ang + .45));
+          ctx.stroke();
+          txt(ctx, label, x2 + dx, y2 + dy, col, 11, "left", 700);
+        };
+        drawVec(a1x, a1y, blue, "Ae₁", 7, 2);
+        drawVec(a2x, a2y, orange, "Ae₂", 7, -4);
+        circle(ctx, ox, oy, 3.5, css("--ink"), soft, 1.5);
+        return;
+      }
       const n = [[.12, [.23, .50, .77]], [.37, [.15, .38, .62, .85]], [.62, [.23, .50, .77]], [.87, [.36, .64]]]; const r = Math.max(6, Math.min(14, w / 34)); for (let k = 0; k < n.length - 1; k++) { for (const y of n[k][1]) for (const z of n[k + 1][1]) { ctx.globalAlpha = .21; line(ctx, w * n[k][0], h * y, w * n[k + 1][0], h * z, muted, 1.2); ctx.globalAlpha = 1 } }
       const route = [.5, .62, .5, .36]; for (let k = 0; k < 3; k++)line(ctx, w * n[k][0], h * route[k], w * n[k + 1][0], h * route[k + 1], blue, 2.5);
       n.forEach(([x, ys], k) => ys.forEach(y => { const on = y === route[k]; circle(ctx, x * w, y * h, r, on ? muted : soft, on ? muted : muted, on ? 2 : 1.5); if (on) circle(ctx, x * w, y * h, r * .25, soft, null) }));
