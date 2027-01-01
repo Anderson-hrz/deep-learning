@@ -75,6 +75,71 @@
         circle(ctx, ox, oy, 3.5, css("--ink"), soft, 1.5);
         return;
       }
+      if (kind === "carotid-caliber") {
+        const wall = (t, offset) => [w * (.08 + .84 * t), h * (offset + .08 * Math.sin(t * Math.PI * 1.35) - .11 * t)];
+        const drawWall = offset => {
+          ctx.beginPath(); ctx.strokeStyle = muted; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+          for (let i = 0; i <= 40; i++) { const [x, y] = wall(i / 40, offset); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y) }
+          ctx.stroke();
+        };
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) { const [x, y] = wall(i / 40, .34); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y) }
+        for (let i = 40; i >= 0; i--) { const [x, y] = wall(i / 40, .74); ctx.lineTo(x, y) }
+        ctx.closePath(); ctx.globalAlpha = .11; ctx.fillStyle = muted; ctx.fill(); ctx.globalAlpha = 1;
+        drawWall(.34); drawWall(.74);
+        [.22, .42, .62, .78].forEach((t, idx) => {
+          const [x1, y1] = wall(t, .34), [x2, y2] = wall(t + .05, .74);
+          const active = idx === 1;
+          line(ctx, x1, y1, x2, y2, active ? blue : muted, active ? 2.4 : 1.3, active ? [] : [4, 3]);
+          circle(ctx, x1, y1, active ? 4.5 : 3, active ? blue : muted, soft, 1.5);
+          circle(ctx, x2, y2, active ? 4.5 : 3, active ? orange : muted, soft, 1.5);
+        });
+        return;
+      }
+      if (kind === "cnn") {
+        const cell = Math.min(18, (h - 28) / 5.4), gx = w * .12, gy = (h - 5 * cell) / 2;
+        for (let r = 0; r < 5; r++) for (let c0 = 0; c0 < 5; c0++) {
+          ctx.fillStyle = c0 >= 2 ? muted : soft;
+          ctx.globalAlpha = c0 >= 2 ? .28 : 1;
+          ctx.fillRect(gx + c0 * cell, gy + r * cell, cell - 2, cell - 2);
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = lineCol; ctx.lineWidth = 1;
+          ctx.strokeRect(gx + c0 * cell, gy + r * cell, cell - 2, cell - 2);
+        }
+        ctx.strokeStyle = orange; ctx.lineWidth = 2.2;
+        ctx.strokeRect(gx + cell - 1, gy + cell - 1, 3 * cell, 3 * cell);
+        const mx = w * .63, my = (h - 3 * cell) / 2;
+        line(ctx, gx + 4 * cell, gy + 2.5 * cell, mx - 10, my + 1.5 * cell, blue, 2);
+        for (let r = 0; r < 3; r++) for (let c0 = 0; c0 < 3; c0++) {
+          const on = c0 === 1;
+          ctx.fillStyle = on ? muted : soft;
+          ctx.globalAlpha = on ? .75 : 1;
+          ctx.fillRect(mx + c0 * cell, my + r * cell, cell - 2, cell - 2);
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = on ? muted : lineCol; ctx.lineWidth = 1;
+          ctx.strokeRect(mx + c0 * cell, my + r * cell, cell - 2, cell - 2);
+        }
+        txt(ctx, "3×3", gx + 2.5 * cell, gy + 5 * cell + 10, orange, 10, "center", 700);
+        txt(ctx, "Mapa", mx + 1.5 * cell, my + 3 * cell + 11, muted, 10, "center", 700);
+        return;
+      }
+      if (kind === "mnist-cnn") {
+        const s = Math.min(13, (h - 26) / 7.2), gx = w * .10, gy = (h - 7 * s) / 2;
+        const seven = [[0,1,1,1,1,1,0],[0,0,0,0,1,1,0],[0,0,0,1,1,0,0],[0,0,1,1,0,0,0],[0,0,1,0,0,0,0],[0,1,1,0,0,0,0],[0,1,0,0,0,0,0]];
+        ctx.fillStyle = "#111b20"; ctx.fillRect(gx - 4, gy - 4, 7 * s + 6, 7 * s + 6);
+        for (let r = 0; r < 7; r++) for (let c0 = 0; c0 < 7; c0++) {
+          if (seven[r][c0]) { ctx.fillStyle = "#e8f6f2"; ctx.fillRect(gx + c0 * s, gy + r * s, s - 1.5, s - 1.5) }
+        }
+        const bx = w * .48, bw = w * .40, probs = [["7", .94, true], ["2", .04, false], ["9", .02, false]];
+        line(ctx, gx + 7 * s + 6, h * .5, bx - 12, h * .5, blue, 2);
+        probs.forEach(([d, p0, win], idx) => {
+          const y = h * (.30 + idx * .20);
+          txt(ctx, d, bx - 2, y, win ? muted : css("--muted"), 11, "right", 700);
+          ctx.fillStyle = lineCol; ctx.fillRect(bx + 6, y - 5, bw, 10);
+          ctx.fillStyle = win ? muted : orange; ctx.fillRect(bx + 6, y - 5, Math.max(4, bw * p0), 10);
+        });
+        return;
+      }
       const n = [[.12, [.23, .50, .77]], [.37, [.15, .38, .62, .85]], [.62, [.23, .50, .77]], [.87, [.36, .64]]]; const r = Math.max(6, Math.min(14, w / 34)); for (let k = 0; k < n.length - 1; k++) { for (const y of n[k][1]) for (const z of n[k + 1][1]) { ctx.globalAlpha = .21; line(ctx, w * n[k][0], h * y, w * n[k + 1][0], h * z, muted, 1.2); ctx.globalAlpha = 1 } }
       const route = [.5, .62, .5, .36]; for (let k = 0; k < 3; k++)line(ctx, w * n[k][0], h * route[k], w * n[k + 1][0], h * route[k + 1], blue, 2.5);
       n.forEach(([x, ys], k) => ys.forEach(y => { const on = y === route[k]; circle(ctx, x * w, y * h, r, on ? muted : soft, on ? muted : muted, on ? 2 : 1.5); if (on) circle(ctx, x * w, y * h, r * .25, soft, null) }));

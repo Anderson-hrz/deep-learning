@@ -37,8 +37,8 @@
 @media(max-width:900px){
  .personal-shell{display:block;min-height:calc(100svh - 58px)}
  .personal-sidebar{padding:20px 24px;border-right:0;border-bottom:1px solid var(--line);gap:20px}
- .personal-sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
- .personal-sidebar nav a{text-align:center;min-height:44px;padding:10px 4px}
+ .personal-sidebar nav{display:flex;flex-wrap:wrap;gap:6px}
+ .personal-sidebar nav a{text-align:center;min-height:44px;padding:10px 12px;flex:1 1 auto}
  .personal-sidebar-contact{display:none}
  .personal-content{padding:32px 24px}
  .personal-intro{padding:24px 0}
@@ -153,4 +153,35 @@
  .al-lab .cell{font-size:12px;padding:3px 4px;min-height:29px}
  .al-lab .mat{grid-template-columns:repeat(var(--n),minmax(28px,auto));gap:2px}
  .al-lab .al-tools .counter{margin-left:0;width:100%}
+}
+.cnn-lab .cnn-objects{gap:13px;align-items:start}
+.cnn-lab .cnn-grid-wrap{max-width:100%;min-width:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:4px}
+.cnn-lab .cnn-grid-wrap small{font-size:11px;color:var(--muted);white-space:nowrap}
+.cnn-lab .cnn-grid-name{font-size:12px;font-weight:700;color:var(--muted);text-align:center;max-width:280px}
+.cnn-lab .cnn-grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));gap:3px;width:max-content;padding:3px;max-width:none;align-self:safe center}
+.cnn-lab .cnn-cell{height:var(--cell);width:var(--cell);border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:660;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;position:relative}
+.cnn-lab .cnn-cell.region{outline:2px solid #e8aa32;outline-offset:-2px;z-index:1}
+.cnn-lab .cnn-cell.focus{outline:3px solid var(--blue);outline-offset:-3px;z-index:2}
+.cnn-lab .cnn-cell.unseen{background:var(--soft)!important;color:var(--muted)!important}
+.cnn-lab .calc-line{background:var(--soft);border:1px solid var(--line);border-radius:9px;font:600 13px/1.6 system-ui,sans-serif;padding:10px 12px;margin:12px 0;overflow-wrap:anywhere}
+.cnn-lab .bar-list{display:grid;gap:9px;margin:12px 0}
+.cnn-lab .bar-row{display:grid;grid-template-columns:minmax(75px,1fr) minmax(65px,2fr) 54px;gap:9px;align-items:center;font-size:12px}
+.cnn-lab .bar-track{height:12px;border-radius:12px;background:var(--soft);overflow:hidden}
+.cnn-lab .bar-track i{display:block;height:100%;border-radius:12px;background:var(--accent);transition:width .25s}
+.cnn-lab .bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+.cnn-lab .rf-row{display:grid;grid-template-columns:78px minmax(0,1fr) 35px;gap:7px;align-items:center;margin:8px 0;font-size:11px}
+.cnn-lab .rf-band{display:grid;gap:1px}
+.cnn-lab .rf-band i{height:20px;background:var(--paper);border:1px solid var(--line);border-radius:2px}
+.cnn-lab .rf-band .rf-hit{background:var(--accent);border-color:var(--accent)}
+.cnn-lab .rf-band .rf-next{outline:2px solid var(--orange);outline-offset:-2px}
+.cnn-lab .stage-view{padding:10px 0;display:flex;flex-direction:column;align-items:center}
+.cnn-lab .stage-view .bar-list{width:100%}
+@media(max-width:600px){
+ .cnn-lab .cnn-grid{--cell:min(8vw,33px)!important;gap:2px}
+ .cnn-lab .cnn-cell{font-size:10px}
+ .cnn-lab .cnn-objects{gap:8px}
+ .cnn-lab .cnn-grid-name{font-size:11px}
+ .cnn-lab .bar-row{grid-template-columns:82px minmax(40px,1fr) 52px}
+ .cnn-lab .rf-row{grid-template-columns:60px minmax(0,1fr) 27px}
+ .cnn-lab .rf-band i{height:15px}
 }
